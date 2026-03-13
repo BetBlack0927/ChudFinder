@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chudfinder.com – Launching Soon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050711;
+      --bg-alt: rgba(12, 16, 32, 0.9);
+      --accent: #5b7cfa;
+      --accent-soft: rgba(91, 124, 250, 0.35);
+      --accent-strong: rgba(131, 88, 255, 0.7);
+      --text: #f5f7ff;
+      --text-muted: #9aa0c6;
+      --danger: #ff5c7a;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --radius-lg: 22px;
+      --radius-md: 999px;
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --shadow-glow: 0 0 60px rgba(108, 90, 255, 0.35);
+      --blur-bg: 18px;
+      --transition-fast: 180ms ease-out;
+      --transition-med: 260ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Inter", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #2a2455 0, transparent 45%),
+        radial-gradient(circle at top right, #183d5f 0, transparent 50%),
+        radial-gradient(circle at bottom, #3f1347 0, transparent 45%),
+        var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(91, 124, 250, 0.18), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(255, 102, 196, 0.13), transparent 60%);
+      opacity: 0.9;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+      animation: backgroundDrift 38s ease-in-out infinite alternate;
+      z-index: -3;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Ambient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(40px);
+      opacity: 0.6;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .orb--one {
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, var(--accent-strong), transparent 60%);
+      top: -120px;
+      left: -80px;
+      animation: floatOrbOne 38s ease-in-out infinite alternate;
+    }
+
+    .orb--two {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, #ff66c4, transparent 65%);
+      bottom: -140px;
+      right: -40px;
+      animation: floatOrbTwo 46s ease-in-out infinite alternate;
+    }
+
+    .orb--three {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, #23d5ab, transparent 65%);
+      bottom: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: floatOrbThree 52s ease-in-out infinite alternate;
+    }
+
+    .glass-card {
+      backdrop-filter: blur(var(--blur-bg));
+      -webkit-backdrop-filter: blur(var(--blur-bg));
+      background: radial-gradient(circle at top left, rgba(91, 124, 250, 0.16), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(255, 102, 196, 0.08), transparent 55%),
+                  linear-gradient(135deg, rgba(8, 10, 24, 0.96), rgba(13, 17, 38, 0.96));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow-soft), 0 0 0 1px rgba(255, 255, 255, 0.02);
+      padding: 32px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 0%, rgba(91, 124, 250, 0.22), transparent 70%),
+                  radial-gradient(circle at 90% 120%, rgba(255, 102, 196, 0.26), transparent 65%);
+      opacity: 0.85;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 20%, #ffffff, #7b8cff 55%, #2c2a6a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 180%;
+      height: 180%;
+      background: conic-gradient(from 160deg, rgba(255, 255, 255, 0.35), transparent 40%, rgba(255, 255, 255, 0.1), transparent 80%);
+      opacity: 0.45;
+      mix-blend-mode: soft-light;
+    }
+
+    .brand-initials {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #050511;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 0% 0%, rgba(91, 124, 250, 0.36), transparent 65%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .chip-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #37ffb3, #00c16a);
+      box-shadow: 0 0 10px rgba(55, 255, 179, 0.85);
+    }
+
+    .chip-label {
+      opacity: 0.9;
+    }
+
+    .chip-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(7, 230, 174, 0.1);
+      color: #76ffd0;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.2fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-main {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 650;
+      background: linear-gradient(135deg, #ffffff, #d2d7ff, #9fa9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 4px;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 30rem;
+    }
+
+    .cta-row {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta-button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 30px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background-image:
+        linear-gradient(135deg, rgba(95, 132, 255, 0.2), rgba(141, 91, 255, 0.28)),
+        linear-gradient(0deg, #1a1f45, #272f6a);
+      box-shadow: 0 0 0 1px rgba(146, 169, 255, 0.35), var(--shadow-glow), 0 18px 44px rgba(0, 0, 0, 0.98);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      transition:
+        transform var(--transition-med),
+        box-shadow var(--transition-med),
+        background-position var(--transition-fast),
+        border-color var(--transition-fast),
+        filter var(--transition-fast);
+      background-size: 180% 180%;
+      background-position: 0 0;
+    }
+
+    .cta-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.4), transparent 55%);
+      opacity: 0;
+      transition: opacity var(--transition-med);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 0 1px rgba(176, 192, 255, 0.55), var(--shadow-glow), 0 28px 70px rgba(0, 0, 0, 1);
+      background-position: 100% 0;
+      border-color: rgba(255, 255, 255, 0.65);
+      filter: brightness(1.08);
+    }
+
+    .cta-button:hover::before {
+      opacity: 0.9;
+    }
+
+    .cta-button:active {
+      transform: translateY(0) scale(0.99);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7);
+    }
+
+    .cta-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      background: rgba(10, 14, 38, 0.3);
+    }
+
+    .cta-secondary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(142, 155, 225, 0.6);
+      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.1), transparent 65%),
+                  linear-gradient(135deg, rgba(8, 10, 30, 0.9), rgba(10, 16, 40, 0.96));
+      color: rgba(226, 231, 255, 0.98);
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      overflow: hidden;
+      transition:
+        transform var(--transition-med),
+        box-shadow var(--transition-med),
+        border-color var(--transition-fast),
+        background-position var(--transition-fast),
+        color var(--transition-fast);
+      background-size: 200% 200%;
+      background-position: 0 0;
+    }
+
+    .cta-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+      border-color: rgba(194, 205, 255, 0.9);
+      background-position: 100% 0;
+      color: #ffffff;
+    }
+
+    .cta-secondary:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
+    }
+
+    .cta-secondary-icon {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .social-proof {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-proof strong {
+      color: #e3e5ff;
+      font-weight: 500;
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(5, 7, 17, 0.9);
+      background: linear-gradient(135deg, #c3d0ff, #6b8cff);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+      margin-left: -6px;
+    }
+
+    .avatar:first-child {
+      margin-left: 0;
+    }
+
+    .avatar--pink {
+      background: linear-gradient(135deg, #ffc7f2, #ff66c2);
+    }
+
+    .avatar--green {
+      background: linear-gradient(135deg, #c5ffe6, #17e3ae);
+    }
+
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+
+    .countdown-card {
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, rgba(91, 124, 250, 0.45), transparent 60%),
+                  linear-gradient(145deg, rgba(8, 10, 30, 0.96), rgba(12, 17, 42, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+      padding: 16px 16px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .countdown-card::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.3), transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(91, 124, 250, 0.4), transparent 55%);
+      opacity: 0.25;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .countdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .countdown-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(226, 229, 255, 0.9);
+    }
+
+    .badge-soft {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(6, 248, 171, 0.12);
+      color: #7ef4cf;
+      border: 1px solid rgba(126, 244, 207, 0.48);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #16ffb6, #00a76b);
+      box-shadow: 0 0 10px rgba(22, 255, 182, 0.8);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .time-block {
+      border-radius: 14px;
+      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.18), transparent 70%),
+                  radial-gradient(circle at 100% 100%, rgba(17, 24, 60, 0.9), rgba(6, 9, 30, 1));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 6px;
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.9);
+      min-width: 0;
+    }
+
+    .time-value {
+      display: block;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.3rem;
+      font-weight: 650;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .time-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(209, 215, 255, 0.8);
+    }
+
+    .countdown-footer {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: rgba(185, 191, 230, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .countdown-footer span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hash {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    .secondary-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      max-width: 16rem;
+      line-height: 1.5;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 16px;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-text {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(142, 151, 196, 0.9);
+    }
+
+    .footer-right {
+      font-size: 0.7rem;
+      color: rgba(132, 141, 194, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spark-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      opacity: 0.85;
+    }
+
+    .spark-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(91, 124, 250, 0.9);
+    }
+
+    .spark-bar {
+      width: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(91, 124, 250, 0.1), rgba(91, 124, 250, 0.9));
+    }
+
+    .footer-kicker {
+      opacity: 0.9;
+    }
+
+    .activity-indicator {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .activity-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #37ffb3, #00c16a);
+      box-shadow: 0 0 12px rgba(55, 255, 179, 0.95);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(14, 18, 40, 0.98), rgba(4, 6, 18, 0.98));
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition:
+        opacity var(--transition-med),
+        visibility var(--transition-med);
+      z-index: 40;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(8, 10, 24, 0.98), rgba(14, 18, 44, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95);
+      padding: 22px 22px 18px;
+      position: relative;
+      transform: translateY(16px) scale(0.97);
+      opacity: 0;
+      transition:
+        transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 240ms ease-out;
+    }
+
+    .modal-backdrop.is-open .modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(12, 15, 36, 0.85);
+      color: rgba(211, 216, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      transition:
+        background var(--transition-fast),
+        transform var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      background: rgba(24, 29, 62, 0.96);
+      border-color: rgba(255, 255, 255, 0.7);
+      transform: translateY(-1px);
+      color: #ffffff;
+    }
+
+    .modal-header {
+      margin-bottom: 14px;
+    }
+
+    .modal-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(134, 143, 196, 0.98);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+      background: linear-gradient(135deg, #ffffff, #ced5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .modal-subtitle {
+      font-size: 0.88rem;
+      color: rgba(176, 182, 222, 0.98);
+      line-height: 1.6;
+    }
+
+    .modal-body {
+      margin-top: 8px;
+    }
+
+    .scan-shell {
+      position: relative;
+      border-radius: 14px;
+      padding: 12px 12px 10px;
+      background: radial-gradient(circle at 0 0, rgba(91, 124, 250, 0.32), transparent 65%),
+                  linear-gradient(145deg, rgba(6, 10, 28, 0.98), rgba(8, 16, 40, 0.98));
+      border: 1px solid rgba(173, 189, 255, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.95);
+      overflow: hidden;
+    }
+
+    .scan-progress-track {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(8, 13, 32, 0.96);
+      border: 1px solid rgba(126, 169, 255, 0.7);
+      overflow: hidden;
+    }
+
+    .scan-progress-bar {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform: scaleX(0.05);
+      background:
+        linear-gradient(90deg, rgba(60, 255, 191, 0.15), rgba(111, 226, 255, 0.32)),
+        linear-gradient(90deg, #37ffb3, #6fe2ff);
+      box-shadow: 0 0 18px rgba(81, 255, 201, 0.8);
+      transition: transform 120ms linear;
+    }
+
+    .scan-progress-glow {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 50%, rgba(255, 255, 255, 0.22), transparent 60%);
+      mix-blend-mode: soft-light;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .scan-meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: rgba(193, 200, 240, 0.96);
+    }
+
+    .scan-percentage {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
+        "Courier New", monospace;
+      opacity: 0.7;
+    }
+
+    .scan-result-card {
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 12px 12px 11px;
+      background: radial-gradient(circle at 0 0, rgba(93, 247, 192, 0.16), transparent 70%),
+                  linear-gradient(145deg, rgba(4, 18, 18, 0.98), rgba(6, 25, 32, 0.98));
+      border: 1px solid rgba(126, 244, 207, 0.65);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.95);
+      display: none;
+    }
+
+    .scan-result-card.scan-result-visible {
+      display: block;
+      animation: fadeInUp 260ms ease-out forwards;
+    }
+
+    .scan-result-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(167, 214, 198, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .scan-result-text {
+      font-size: 1.2rem;
+      line-height: 1.4;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: #eafff8;
+    }
+
+    .scan-result-text-strong {
+      color: #7ef4cf;
+    }
+
+    .scan-result-note {
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: rgba(148, 152, 194, 0.96);
+    }
+
+    .scan-result-critical {
+      border-color: rgba(255, 118, 150, 0.9);
+      background: radial-gradient(circle at 0 0, rgba(255, 118, 150, 0.25), transparent 70%),
+                  linear-gradient(145deg, rgba(32, 8, 18, 0.98), rgba(44, 10, 28, 0.98));
+      box-shadow: 0 0 30px rgba(255, 118, 150, 0.5), 0 24px 58px rgba(0, 0, 0, 0.98);
+    }
+
+    .scan-actions {
+      margin-top: 14px;
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scan-actions.scan-actions-visible {
+      display: flex;
+    }
+
+    .scan-share-button {
+      padding-inline: 14px;
+    }
+
+    .scan-again-button {
+      padding-inline: 12px;
+      background: linear-gradient(135deg, rgba(12, 18, 38, 0.96), rgba(18, 22, 52, 0.98));
+      color: rgba(210, 217, 255, 0.98);
+      border: 1px solid rgba(150, 162, 232, 0.7);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+    }
+
+    .scan-again-button:hover {
+      color: #ffffff;
+      border-color: rgba(196, 206, 255, 0.95);
+    }
+
+    .scan-toast {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: rgba(167, 214, 198, 0.96);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      min-height: 0.9em;
+    }
+
+    .scan-toast-visible {
+      opacity: 1;
+    }
+
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(144, 152, 205, 0.98);
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, rgba(91, 124, 250, 0.25), transparent 60%),
+                  linear-gradient(135deg, rgba(13, 17, 42, 0.98), rgba(7, 10, 29, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .input-shell:focus-within {
+      border-color: rgba(126, 169, 255, 0.9);
+      box-shadow: 0 0 0 1px rgba(126, 169, 255, 0.7),
+                  0 16px 40px rgba(0, 0, 0, 0.95);
+    }
+
+    .input-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(91, 124, 250, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #050611;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .email-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.9rem;
+      padding: 6px 4px;
+      min-width: 0;
+    }
+
+    .email-input::placeholder {
+      color: rgba(154, 163, 214, 0.8);
+    }
+
+    .submit-button {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #5b7cfa, #8b5bff);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 14px 32px rgba(17, 23, 66, 0.85);
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        filter var(--transition-fast),
+        background-position var(--transition-fast);
+      background-size: 160% 160%;
+      background-position: 0 0;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.95), var(--shadow-glow);
+      filter: brightness(1.04);
+      background-position: 100% 0;
+    }
+
+    .submit-button:active {
+      transform: translateY(0);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.8);
+    }
+
+    .submit-arrow {
+      font-size: 11px;
+      margin-top: 1px;
+    }
+
+    .helper-text {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: rgba(148, 152, 194, 0.96);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .helper-badge {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.17em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(126, 244, 207, 0.5);
+      color: #7ef4cf;
+      background: rgba(3, 98, 70, 0.45);
+    }
+
+    .helper-dots {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(114, 124, 192, 0.2), transparent);
+    }
+
+    .error-text {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--danger);
+      min-height: 0.8em;
+    }
+
+    .success-state {
+      display: none;
+      margin-top: 4px;
+      padding: 12px 11px 11px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 0 0, rgba(93, 247, 192, 0.25), transparent 70%),
+                  linear-gradient(140deg, rgba(9, 31, 26, 0.98), rgba(6, 23, 32, 0.98));
+      border: 1px solid rgba(126, 244, 207, 0.6);
+      color: #e9fff8;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .success-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(126, 244, 207, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      background: radial-gradient(circle, #7ef4cf, #00a572);
+      box-shadow: 0 0 18px rgba(126, 244, 207, 0.9);
+    }
+
+    .success-body strong {
+      font-weight: 600;
+    }
+
+    .success-body span {
+      display: block;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    .success-active {
+      display: flex !important;
+      animation: fadeInUp 260ms ease-out forwards;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes backgroundDrift {
+      from {
+        transform: translate3d(-4%, -4%, 0) scale(1.05);
+      }
+      to {
+        transform: translate3d(4%, 4%, 0) scale(1.05);
+      }
+    }
+
+    @keyframes floatOrbOne {
+      from {
+        transform: translate3d(-10px, 0, 0);
+      }
+      to {
+        transform: translate3d(16px, 10px, 0);
+      }
+    }
+
+    @keyframes floatOrbTwo {
+      from {
+        transform: translate3d(8px, -4px, 0) scale(1);
+      }
+      to {
+        transform: translate3d(-14px, 12px, 0) scale(1.04);
+      }
+    }
+
+    @keyframes floatOrbThree {
+      from {
+        transform: translate3d(-50%, 4px, 0) scale(1);
+      }
+      to {
+        transform: translate3d(-50%, -6px, 0) scale(1.02);
+      }
+    }
+
+    @keyframes pulseDot {
+      0% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: scale(1.35);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .glass-card {
+        padding: 24px 20px 18px;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .hero-aside {
+        order: -1;
+      }
+
+      .countdown-card {
+        max-width: 280px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 18px;
+      }
+
+      .glass-card {
+        padding: 22px 18px 16px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.92rem;
+      }
+
+      .cta-row {
+        align-items: stretch;
+      }
+
+      .cta-button {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .countdown-grid {
+        gap: 6px;
+      }
+
+      .time-value {
+        font-size: 1.1rem;
+      }
+
+      .time-label {
+        letter-spacing: 0.14em;
+      }
+
+      .footer-right {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .countdown-card {
+        padding: 14px 14px 12px;
+      }
+
+      .time-block {
+        padding: 6px 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="orb orb--one"></div>
+    <div class="orb orb--two"></div>
+    <div class="orb orb--three"></div>
+
+    <main class="glass-card" aria-labelledby="hero-title">
+      <div class="card-glow"></div>
+
+      <header class="header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="brand-initials">CF</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Chudfinder.com</span>
+            <span style="font-size: 0.78rem; color: rgba(160, 170, 220, 0.9);">
+              Precision social signal intelligence
+            </span>
+          </div>
+        </div>
+        <div class="chip" aria-hidden="true">
+          <span class="chip-dot"></span>
+          <span class="chip-label">Private beta</span>
+          <span class="chip-pill">Limited cohort</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-main">
+          <p class="eyebrow">Something strange is calibrating</p>
+          <h1 id="hero-title" class="hero-title">Chudfinder.com</h1>
+          <p class="hero-subtitle">
+            Scan the timeline. Detect the chud.
+          </p>
+
+          <div class="cta-row">
+            <div class="cta-buttons">
+              <button class="cta-button" id="open-modal" type="button">
+                <span>Join waitlist</span>
+                <span class="cta-icon">↗</span>
+              </button>
+              <button class="cta-secondary" id="open-scan" type="button">
+                <span>Scan yourself</span>
+                <span class="cta-secondary-icon">◎</span>
+              </button>
+            </div>
+            <div class="social-proof" aria-live="polite">
+              <div class="avatar-stack" aria-hidden="true">
+                <div class="avatar avatar--pink"></div>
+                <div class="avatar avatar--green"></div>
+                <div class="avatar"></div>
+              </div>
+              <span>
+                <strong><span id="waitlist-count">8,921</span> people</strong> already joined the waitlist.
+              </span>
+            </div>
+            <div class="activity-indicator">
+              <span class="activity-dot" aria-hidden="true"></span>
+              <span id="activity-text">23 people scanning right now.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-aside" aria-label="Launch countdown">
+          <div class="countdown-card">
+            <div class="countdown-header">
+              <div>
+                <div class="countdown-label">Launch window</div>
+              </div>
+              <div class="badge-soft">
+                <span class="badge-dot"></span>
+                <span>Encrypted preview</span>
+              </div>
+            </div>
+            <div class="countdown-grid" aria-hidden="true">
+              <div class="time-block">
+                <span class="time-value" id="days">00</span>
+                <span class="time-label">Days</span>
+              </div>
+              <div class="time-block">
+                <span class="time-value" id="hours">00</span>
+                <span class="time-label">Hours</span>
+              </div>
+              <div class="time-block">
+                <span class="time-value" id="minutes">00</span>
+                <span class="time-label">Minutes</span>
+              </div>
+              <div class="time-block">
+                <span class="time-value" id="seconds">00</span>
+                <span class="time-label">Seconds</span>
+              </div>
+            </div>
+            <div class="countdown-footer">
+              <span id="countdown-label">
+                Calibrating for orbital sync…
+              </span>
+              <span class="hash" aria-hidden="true">
+                #CF-ALPHA-v0.13
+              </span>
+            </div>
+          </div>
+          <p class="secondary-note">
+            Join the first, very small cohort to see what we mean before the rest of the network notices.
+          </p>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-text">Launching soon</div>
+        <div class="footer-right">
+          <div class="spark-line" aria-hidden="true">
+            <span class="spark-dot"></span>
+            <span class="spark-bar"></span>
+          </div>
+          <span class="footer-kicker">
+            You already know why you're here.
+          </span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="waitlist-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" type="button" aria-label="Close">
+        ✕
+      </button>
+      <div class="modal-header">
+        <div class="modal-eyebrow">Early access</div>
+        <h2 class="modal-title" id="modal-title">Join the Chudfinder waitlist</h2>
+        <p class="modal-subtitle">
+          Drop an email you actually check. When the systems go live, you’ll hear about it here first.
+        </p>
+      </div>
+      <div class="modal-body">
+        <form id="waitlist-form" novalidate>
+          <div class="input-row">
+            <label class="field-label" for="email-input">Email address</label>
+            <div class="input-shell">
+              <div class="input-icon" aria-hidden="true">@</div>
+              <input
+                id="email-input"
+                class="email-input"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@ghostdomain.xyz"
+                required
+              />
+              <button class="submit-button" type="submit">
+                <span>Request access</span>
+                <span class="submit-arrow">➝</span>
+              </button>
+            </div>
+          </div>
+          <div class="helper-text">
+            <span class="helper-badge">No spam</span>
+            <span>Just a single launch link when it’s real.</span>
+            <span class="helper-dots" aria-hidden="true"></span>
+          </div>
+          <p class="error-text" id="error-text"></p>
+        </form>
+
+        <div class="success-state" id="success-state" aria-live="polite">
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <div class="success-body">
+            <strong>You’re on the list.</strong>
+            <span>
+              When Chudfinder quietly comes online, your invite will arrive like a glitch in your inbox.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scan Modal -->
+  <div class="modal-backdrop" id="scan-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="scan-modal-title">
+    <div class="modal">
+      <button class="modal-close" type="button" aria-label="Close scan dialog">
+        ✕
+      </button>
+      <div class="modal-header">
+        <div class="modal-eyebrow">Live diagnostic</div>
+        <h2 class="modal-title" id="scan-modal-title">Self scan in progress</h2>
+        <p class="modal-subtitle" id="scan-status-text">Scanning timeline…</p>
+      </div>
+      <div class="modal-body">
+        <div class="scan-shell">
+          <div class="scan-progress-track">
+            <div class="scan-progress-bar" id="scan-progress"></div>
+            <div class="scan-progress-glow"></div>
+          </div>
+          <div class="scan-meta">
+            <span id="scan-step-label">Initializing chud detection model…</span>
+            <span class="scan-percentage" id="scan-percentage">3%</span>
+          </div>
+        </div>
+        <div class="scan-result-card" id="scan-result-card">
+          <div class="scan-result-label">Scan result</div>
+          <div class="scan-result-text" id="scan-result-text">
+            Status: <span class="scan-result-text-strong">clean for now.</span>
+          </div>
+          <p class="scan-result-note" id="scan-result-note">
+            Results may vary. Do not use this for actual life decisions.
+          </p>
+        </div>
+        <div class="scan-actions" id="scan-actions">
+          <button
+            class="submit-button scan-share-button"
+            type="button"
+            id="scan-share-button"
+          >
+            <span>Share result</span>
+            <span class="submit-arrow">↗</span>
+          </button>
+          <button
+            class="submit-button scan-again-button"
+            type="button"
+            id="scan-again-button"
+          >
+            <span>Scan again</span>
+          </button>
+          <button
+            class="submit-button"
+            type="button"
+            id="scan-close-button"
+          >
+            <span>Close scan</span>
+            <span class="submit-arrow">✕</span>
+          </button>
+        </div>
+        <p class="scan-toast" id="scan-toast" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Countdown logic
+      const launchDate = new Date();
+      // Set fake launch ~21 days from now at 18:00 UTC
+      launchDate.setUTCDate(launchDate.getUTCDate() + 21);
+      launchDate.setUTCHours(18, 0, 0, 0);
+
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+      const labelEl = document.getElementById("countdown-label");
+      const waitlistCountEl = document.getElementById("waitlist-count");
+      const activityTextEl = document.getElementById("activity-text");
+      let waitlistCount = 8921;
+      let activityBase = 23;
+      let activityDirection = 1;
+
+      function pad(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = launchDate.getTime() - now;
+
+        if (distance <= 0) {
+          daysEl.textContent = "00";
+          hoursEl.textContent = "00";
+          minutesEl.textContent = "00";
+          secondsEl.textContent = "00";
+          labelEl.textContent = "Signal acquired. Deployment sequence armed.";
+          clearInterval(intervalId);
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor(
+          (distance % (1000 * 60 * 60)) / (1000 * 60)
+        );
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      const intervalId = setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+       // Initialize waitlist count and subtle activity wiggle
+      function updateWaitlistCountDisplay() {
+        if (waitlistCountEl) {
+          waitlistCountEl.textContent = waitlistCount.toLocaleString("en-US");
+        }
+      }
+      updateWaitlistCountDisplay();
+
+      function updateActivityText() {
+        if (!activityTextEl) return;
+        activityBase += activityDirection;
+        if (activityBase >= 26 || activityBase <= 20) {
+          activityDirection *= -1;
+        }
+        activityTextEl.textContent = activityBase + " people scanning right now.";
+      }
+      setInterval(updateActivityText, 5000);
+
+      // Modal logic
+      const modalBackdrop = document.getElementById("waitlist-modal");
+      const openModalBtn = document.getElementById("open-modal");
+      const closeModalBtn = modalBackdrop.querySelector(".modal-close");
+      const modal = modalBackdrop.querySelector(".modal");
+      const emailInput = document.getElementById("email-input");
+      const form = document.getElementById("waitlist-form");
+      const errorText = document.getElementById("error-text");
+      const successState = document.getElementById("success-state");
+      let lastFocusedElement = null;
+
+      function openModal() {
+        lastFocusedElement = document.activeElement;
+        modalBackdrop.classList.add("is-open");
+        modalBackdrop.setAttribute("aria-hidden", "false");
+        setTimeout(function () {
+          emailInput.focus();
+        }, 50);
+        document.addEventListener("keydown", handleKeydown);
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("is-open");
+        modalBackdrop.setAttribute("aria-hidden", "true");
+        document.removeEventListener("keydown", handleKeydown);
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      function handleKeydown(event) {
+        if (event.key === "Escape") {
+          closeModal();
+        }
+        // basic focus trap
+        if (event.key === "Tab" && modalBackdrop.classList.contains("is-open")) {
+          const focusableSelectors =
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+          const focusable = modal.querySelectorAll(focusableSelectors);
+          if (!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (event.shiftKey) {
+            if (document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            }
+          } else if (document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      }
+
+      openModalBtn.addEventListener("click", openModal);
+
+      modalBackdrop.addEventListener("click", function (event) {
+        if (event.target === modalBackdrop) {
+          closeModal();
+        }
+      });
+
+      closeModalBtn.addEventListener("click", closeModal);
+
+      // Fake submission
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        errorText.textContent = "";
+
+        const value = emailInput.value.trim();
+
+        if (!value) {
+          errorText.textContent = "We’ll need an email for that.";
+          return;
+        }
+
+        const basicEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!basicEmailPattern.test(value)) {
+          errorText.textContent = "That doesn’t look like a real email yet.";
+          return;
+        }
+
+        // Simulate async request
+        var submitButton = form.querySelector("button[type='submit']");
+        submitButton.disabled = true;
+        submitButton.textContent = "Syncing…";
+
+        setTimeout(function () {
+          form.style.display = "none";
+          successState.classList.add("success-active");
+          // Increment waitlist count for social proof
+          waitlistCount += 1;
+          updateWaitlistCountDisplay();
+        }, 700);
+      });
+
+      // Scan modal logic
+      const scanBackdrop = document.getElementById("scan-modal");
+      const openScanBtn = document.getElementById("open-scan");
+      const scanCloseBtn = scanBackdrop.querySelector(".modal-close");
+      const scanCloseButton = document.getElementById("scan-close-button");
+      const scanStatusText = document.getElementById("scan-status-text");
+      const scanStepLabel = document.getElementById("scan-step-label");
+      const scanPercentage = document.getElementById("scan-percentage");
+      const scanProgress = document.getElementById("scan-progress");
+      const scanResultNote = document.getElementById("scan-result-note");
+      const scanResultCard = document.getElementById("scan-result-card");
+      const scanResultText = document.getElementById("scan-result-text");
+      const scanActions = document.getElementById("scan-actions");
+      const scanShareButton = document.getElementById("scan-share-button");
+      const scanAgainButton = document.getElementById("scan-again-button");
+      const scanToast = document.getElementById("scan-toast");
+      let scanTimerId = null;
+      let scanStepIndex = 0;
+      let currentScanResult = "";
+
+      const scanSteps = [
+        "Scanning timeline…",
+        "Analyzing post history…",
+        "Mapping cultural signals…",
+        "Detecting irony levels…",
+        "Checking meme literacy…",
+        "Running chud detection model…"
+      ];
+
+      const normalScanResults = [
+        "Status: clean for now.",
+        "Possible chud activity detected.",
+        "Warning: elevated chud energy.",
+        "Scan inconclusive.",
+        "Low signal detected.",
+        "High chud concentration nearby.",
+        "Monitoring recommended.",
+        "Result: suspicious posting behavior."
+      ];
+
+      const rareScanResult = "CRITICAL ALERT: extreme chud levels detected.";
+
+      function resetScanState() {
+        scanStepIndex = 0;
+        currentScanResult = "";
+        if (scanStatusText) scanStatusText.textContent = scanSteps[0];
+        if (scanStepLabel) scanStepLabel.textContent = "Initializing chud detection model…";
+        if (scanPercentage) scanPercentage.textContent = "3%";
+        if (scanProgress) scanProgress.style.transform = "scaleX(0.05)";
+        if (scanResultNote) {
+          scanResultNote.textContent = "Results may vary.";
+        }
+        if (scanResultCard) {
+          scanResultCard.classList.remove("scan-result-visible", "scan-result-critical");
+        }
+        if (scanActions) {
+          scanActions.classList.remove("scan-actions-visible");
+        }
+        if (scanToast) {
+          scanToast.textContent = "";
+          scanToast.classList.remove("scan-toast-visible");
+        }
+      }
+
+      function openScanModal() {
+        lastFocusedElement = document.activeElement;
+        resetScanState();
+        scanBackdrop.classList.add("is-open");
+        scanBackdrop.setAttribute("aria-hidden", "false");
+        setTimeout(function () {
+          scanCloseButton.focus();
+        }, 80);
+
+        const totalDuration = 3800;
+        const tickDuration = 120;
+        let elapsed = 0;
+
+        if (scanTimerId) {
+          clearInterval(scanTimerId);
+        }
+
+        scanTimerId = setInterval(function () {
+          elapsed += tickDuration;
+          const progressRatio = Math.min(elapsed / totalDuration, 1);
+          const percent = Math.floor(3 + progressRatio * 94);
+          if (scanProgress) {
+            scanProgress.style.transform = "scaleX(" + Math.max(progressRatio, 0.05) + ")";
+          }
+          if (scanPercentage) {
+            scanPercentage.textContent = percent + "%";
+          }
+
+          const stepInterval = totalDuration / scanSteps.length;
+          const nextIndex = Math.min(
+            scanSteps.length - 1,
+            Math.floor(elapsed / stepInterval)
+          );
+          if (nextIndex !== scanStepIndex) {
+            scanStepIndex = nextIndex;
+            if (scanStatusText) scanStatusText.textContent = scanSteps[scanStepIndex];
+            if (scanStepLabel) scanStepLabel.textContent = scanSteps[scanStepIndex];
+          }
+
+          if (elapsed >= totalDuration) {
+            clearInterval(scanTimerId);
+            scanTimerId = null;
+            const roll = Math.random();
+            if (roll < 0.05) {
+              currentScanResult = rareScanResult;
+            } else {
+              currentScanResult =
+                normalScanResults[Math.floor(Math.random() * normalScanResults.length)];
+            }
+            if (scanStatusText) scanStatusText.textContent = currentScanResult;
+            if (scanStepLabel) scanStepLabel.textContent = "Scan complete.";
+            if (scanPercentage) scanPercentage.textContent = "100%";
+            if (scanProgress) scanProgress.style.transform = "scaleX(1)";
+            if (scanResultCard) {
+              scanResultCard.classList.add("scan-result-visible");
+              if (currentScanResult === rareScanResult) {
+                scanResultCard.classList.add("scan-result-critical");
+              }
+            }
+            if (scanResultText) {
+              scanResultText.textContent = currentScanResult;
+            }
+            if (scanResultNote) {
+              scanResultNote.textContent =
+                "Results may vary. Do not use this for actual life decisions.";
+            }
+            if (scanActions) {
+              scanActions.classList.add("scan-actions-visible");
+            }
+          }
+        }, tickDuration);
+
+        document.addEventListener("keydown", handleScanKeydown);
+      }
+
+      function closeScanModal() {
+        scanBackdrop.classList.remove("is-open");
+        scanBackdrop.setAttribute("aria-hidden", "true");
+        if (scanTimerId) {
+          clearInterval(scanTimerId);
+          scanTimerId = null;
+        }
+        document.removeEventListener("keydown", handleScanKeydown);
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      function handleScanKeydown(event) {
+        if (event.key === "Escape") {
+          closeScanModal();
+        }
+      }
+
+      function showScanToast(message) {
+        if (!scanToast) return;
+        scanToast.textContent = message;
+        scanToast.classList.add("scan-toast-visible");
+        setTimeout(function () {
+          scanToast.classList.remove("scan-toast-visible");
+        }, 1800);
+      }
+
+      if (scanShareButton) {
+        scanShareButton.addEventListener("click", function () {
+          if (!currentScanResult) return;
+          const text =
+            "I just scanned myself on chudfinder.com and the result was: " +
+            currentScanResult;
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(text)
+              .then(function () {
+                showScanToast("Copied to clipboard");
+              })
+              .catch(function () {
+                showScanToast("Could not access clipboard");
+              });
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "absolute";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+              document.execCommand("copy");
+              showScanToast("Copied to clipboard");
+            } catch (e) {
+              showScanToast("Press Ctrl+C to copy");
+            }
+            document.body.removeChild(temp);
+          }
+        });
+      }
+
+      if (scanAgainButton) {
+        scanAgainButton.addEventListener("click", function () {
+          resetScanState();
+          openScanModal();
+        });
+      }
+
+      if (openScanBtn) {
+        openScanBtn.addEventListener("click", openScanModal);
+      }
+
+      scanBackdrop.addEventListener("click", function (event) {
+        if (event.target === scanBackdrop) {
+          closeScanModal();
+        }
+      });
+
+      scanCloseBtn.addEventListener("click", closeScanModal);
+      scanCloseButton.addEventListener("click", closeScanModal);
+    })();
+  </script>
+</body>
+</html>
